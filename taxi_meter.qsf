@@ -1,0 +1,76 @@
+#======================================================================
+# 出租车计价器 Quartus II 9.0 工程设置文件
+# 打开方式：双击 taxi_meter.qpf  ->  Quartus II 9.0 自动载入本设置
+#
+# 器件（已按实验板照片确认：EDA-I 板，湖南大学计算机与通信学院）
+#   芯片丝印 = EPF10K20TC144-3  ->  器件族 FLEX 10K / 144 脚 TQFP / -3 速度等级
+#   ★ FLEX 10K 只被 Quartus II 9.0 及更早版本支持，9.1 之后已移除；
+#     实验室装 9.0 是必然结果，千万不要升级 Quartus。
+#   ★ 板载晶振丝印 6.000 -> 6MHz，顶层参数 CLK_HZ = 6_000_000
+#   EPF10K20 资源：1152 个逻辑单元 / 6 个 EAB（12,288 位）-> 本设计约占 45%
+#
+# 引脚分配：本文件末尾的 35 条引脚约束（2026-12-02 按板面丝印逐个核对）
+#======================================================================
+
+set_global_assignment -name FAMILY "FLEX 10K"
+set_global_assignment -name DEVICE EPF10K20TC144-3
+set_global_assignment -name TOP_LEVEL_ENTITY taxi_meter_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 9.0
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+
+# ---------------- 源文件（RTL） ----------------
+set_global_assignment -name VERILOG_FILE rtl/tick_gen.v
+set_global_assignment -name VERILOG_FILE rtl/key_debounce.v
+set_global_assignment -name VERILOG_FILE rtl/pulse_gen.v
+set_global_assignment -name VERILOG_FILE rtl/fare_engine.v
+set_global_assignment -name VERILOG_FILE rtl/seg7_scan.v
+set_global_assignment -name VERILOG_FILE rtl/taxi_meter_top.v
+
+# ---------------- 仿真（ModelSim 格式，若装了就可用）----------------
+# 没有 ModelSim 时用 Quartus 自带 Simulator Tool + VWF 做功能仿真
+# set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim (Verilog)"
+# set_global_assignment -name EDA_OUTPUT_DATA_FORMAT VERILOG
+# set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+# set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
+# set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_taxi_meter -section_id eda_simulation
+# set_global_assignment -name EDA_TEST_BENCH_FILE tb/tb_taxi_meter.v -section_id eda_simulation
+
+set_global_assignment -name LAST_QUARTUS_VERSION "9.0 SP2"
+set_location_assignment PIN_55 -to clk
+set_location_assignment PIN_43 -to rst_n
+set_location_assignment PIN_83 -to sw[3]
+set_location_assignment PIN_82 -to sw[2]
+set_location_assignment PIN_81 -to sw[1]
+set_location_assignment PIN_80 -to sw[0]
+set_location_assignment PIN_119 -to an[0]
+set_location_assignment PIN_120 -to an[1]
+set_location_assignment PIN_121 -to an[2]
+set_location_assignment PIN_130 -to an[3]
+set_location_assignment PIN_131 -to an[4]
+set_location_assignment PIN_132 -to an[5]
+set_location_assignment PIN_133 -to an[6]
+set_location_assignment PIN_135 -to an[7]
+set_location_assignment PIN_136 -to seg[0]
+set_location_assignment PIN_137 -to seg[1]
+set_location_assignment PIN_138 -to seg[2]
+set_location_assignment PIN_140 -to seg[3]
+set_location_assignment PIN_141 -to seg[4]
+set_location_assignment PIN_142 -to seg[5]
+set_location_assignment PIN_143 -to seg[6]
+set_location_assignment PIN_144 -to dp
+set_location_assignment PIN_118 -to led[0]
+set_location_assignment PIN_117 -to led[1]
+set_location_assignment PIN_116 -to led[2]
+set_location_assignment PIN_114 -to led[3]
+set_location_assignment PIN_113 -to led[4]
+set_location_assignment PIN_112 -to led[5]
+set_location_assignment PIN_111 -to led[6]
+set_location_assignment PIN_110 -to led[7]
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_location_assignment PIN_33 -to key[0]
+set_location_assignment PIN_36 -to key[1]
+set_location_assignment PIN_37 -to key[2]
+set_location_assignment PIN_38 -to key[3]
+set_location_assignment PIN_39 -to key[4]
